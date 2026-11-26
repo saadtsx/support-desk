@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+tmp/
+*.log
+.DS_Store
+Assignment.pdf
+.vercel/
+cookies.txt

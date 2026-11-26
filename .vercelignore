@@ -1,0 +1,9 @@
+tmp
+.env
+.env.*
+.git
+Assignment.pdf
+test-results
+playwright-report
+coverage
+tests

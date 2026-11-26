@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: support_local
+      POSTGRES_DB: support_desk
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - support_data:/var/lib/postgresql/data
+      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/02-test-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U support -d support_desk']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  app:
+    profiles: ['full']
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://support:support_local@db:5432/support_desk
+      JWT_SECRET: ${JWT_SECRET:-}
+      APP_ORIGIN: ${APP_ORIGIN:-https://localhost:3000}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  support_data:
